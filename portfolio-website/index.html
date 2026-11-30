@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samim Mondal | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body data-page="home">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section id="home" class="anchor-section">
+      <div id="home-root"></div>
+    </section>
+    <section id="about" class="anchor-section">
+      <div id="about-root"></div>
+    </section>
+    <section id="projects" class="anchor-section section-alt">
+      <div id="projects-root"></div>
+    </section>
+    <section id="achievements" class="anchor-section">
+      <div id="achievements-root"></div>
+    </section>
+    <section id="resume" class="anchor-section section-alt">
+      <div id="resume-root"></div>
+    </section>
+    <section id="contact" class="anchor-section">
+      <div id="contact-root"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>emailjs.init({ publicKey: "q6uwFhmJ30lPFEwBs" });</script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const SECTION_KEYS = ["home", "about", "projects", "achievements", "resume", "contact"];
+
+    initPublicChrome("home");
+    renderHome();
+    renderAbout();
+    renderProjects();
+    renderAchievements();
+    renderResume();
+    renderContact();
+    initScrollSpy(SECTION_KEYS);
+
+    // If the page was opened with a hash (e.g. shared link to #contact), jump there after render
+    if (window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+    }
+
+    // Back to top button
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 400);
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+
+</html>

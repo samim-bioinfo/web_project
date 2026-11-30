@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+<div class="admin-main">
+  <div class="admin-topbar" id="admin-topbar"></div>
+
+  <div id="dashboard-root">
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-icon"><i class="bi bi-folder2 fs-5"></i></span>
+          <div>
+            <div class="stat-value" id="statProjects">0</div>
+            <div class="stat-label">Total Projects</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-icon"><i class="bi bi-award fs-5"></i></span>
+          <div>
+            <div class="stat-value" id="statAchievements">0</div>
+            <div class="stat-label">Total Achievements</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-icon"><i class="bi bi-envelope fs-5"></i></span>
+          <div>
+            <div class="stat-value" id="statMessages">0</div>
+            <div class="stat-label">Messages</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-icon"><i class="bi bi-envelope-exclamation fs-5"></i></span>
+          <div>
+            <div class="stat-value" id="statUnread">0</div>
+            <div class="stat-label">Unread Messages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="h6 mb-0">Recent Projects</h2>
+            <a href="admin-projects.html" class="small">View All</a>
+          </div>
+          <div class="admin-card-body p-0">
+            <table class="table table-admin mb-0">
+              <thead><tr><th>Project Title</th><th>Technologies</th><th>Status</th></tr></thead>
+              <tbody id="recentProjectsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="h6 mb-0">Recent Messages</h2>
+            <a href="admin-messages.html" class="small">View All</a>
+          </div>
+          <div class="admin-card-body p-0">
+            <table class="table table-admin mb-0">
+              <thead><tr><th>Name</th><th>Message</th><th>Date</th></tr></thead>
+              <tbody id="recentMessagesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  initAdminChrome("dashboard", "Dashboard");
+  initAdminDashboard();
+</script>
+</body>
+</html>

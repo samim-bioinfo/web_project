@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar" id="admin-topbar"></div>
+
+    <div id="messages-admin-root">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h2 class="h6 mb-0">Messages</h2>
+          <button class="btn btn-outline-danger btn-sm" id="deleteSelectedBtn"><i class="bi bi-trash me-1"></i>Delete
+            Selected</button>
+        </div>
+        <div class="admin-card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-admin mb-0">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" class="form-check-input" id="selectAllMessages"></th>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="messagesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    initAdminChrome("messages", "Messages");
+    initAdminMessages();
+  </script>
+</body>
+
+</html>
